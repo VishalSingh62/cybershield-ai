@@ -108,7 +108,14 @@ st.markdown(
 def get_engine() -> CyberShieldInferenceEngine:
     engine = CyberShieldInferenceEngine()
     try:
+        # Validate all 4 serialized pipelines (including SimpleImputer / ColumnTransformer)
         engine.predict_phishing_url("https://docs.python.org/3/", "xgboost")
+        cicids_sample = pd.read_csv(SAMPLES_DIR / "sample_cicids2017.csv").head(2)
+        engine.predict_network_intrusion(cicids_sample, "CICIDS2017", "xgboost")
+        unsw_sample = pd.read_csv(SAMPLES_DIR / "sample_unsw_nb15.csv").head(2)
+        engine.predict_network_intrusion(unsw_sample, "UNSW-NB15", "xgboost")
+        anom_sample = pd.read_csv(SAMPLES_DIR / "sample_anomaly_traffic.csv").head(2)
+        engine.detect_anomalies(anom_sample)
     except Exception:
         from ml.training.train_all import run_full_training
 
