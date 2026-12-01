@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #f1f5f9;
+    --bg-surface: #ffffff;
+    --bg-card: rgba(255, 255, 255, 0.85);
+    --text-primary: #0f172a;
+    --text-muted: #475569;
+    --border-subtle: rgba(15, 23, 42, 0.1);
+  }
+
+  .dark {
+    --bg-primary: #040711;
+    --bg-surface: #070d1d;
+    --bg-card: rgba(11, 19, 43, 0.72);
+    --text-primary: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-subtle: rgba(148, 163, 184, 0.14);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .soc-card {
+    @apply rounded-2xl border backdrop-blur-xl transition-all duration-200;
+    background-color: var(--bg-card);
+    border-color: var(--border-subtle);
+  }
+
+  .dark .soc-card {
+    box-shadow: 0 8px 32px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .soc-card-hover {
+    @apply soc-card hover:border-emerald-400/35;
+  }
+
+  .dark .soc-card-hover:hover {
+    box-shadow: 0 0 24px rgba(0, 255, 157, 0.1), 0 10px 34px rgba(2, 6, 23, 0.65);
+  }
+
+  .cyber-badge-critical {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/15 px-2.5 py-0.5 text-xs font-medium text-rose-400;
+  }
+  .cyber-badge-high {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 text-xs font-medium text-amber-400;
+  }
+  .cyber-badge-medium {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-blue-500/40 bg-blue-500/15 px-2.5 py-0.5 text-xs font-medium text-blue-400;
+  }
+  .cyber-badge-low {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-400;
+  }
+}
+
+/* Custom thin SOC scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 157, 0.45);
+}

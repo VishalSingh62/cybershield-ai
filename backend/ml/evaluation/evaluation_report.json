@@ -1,0 +1,1407 @@
+[
+  {
+    "model_key": "nid_cicids_rf",
+    "model_name": "Random Forest (CICIDS2017)",
+    "task_type": "network_intrusion",
+    "dataset_name": "CICIDS2017",
+    "dataset_rows": 10500,
+    "accuracy": 0.989,
+    "precision_score": 0.9891,
+    "recall_score": 0.989,
+    "f1_score": 0.989,
+    "roc_auc": 0.9999,
+    "false_positive_rate": 0.0023,
+    "training_time_sec": 1.197,
+    "confusion_matrix": {
+      "labels": [
+        "Benign",
+        "Botnet",
+        "Brute Force",
+        "DDoS",
+        "DoS",
+        "PortScan",
+        "Web Attack"
+      ],
+      "matrix": [
+        [
+          874,
+          5,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          121,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          167,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          271,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          294,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          231,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          119
+        ]
+      ]
+    },
+    "class_report": {
+      "Benign": {
+        "precision": 0.9853438556933484,
+        "recall": 0.9909297052154195,
+        "f1-score": 0.9881288863764839,
+        "support": 882.0
+      },
+      "Botnet": {
+        "precision": 0.9603174603174603,
+        "recall": 0.9603174603174603,
+        "f1-score": 0.9603174603174603,
+        "support": 126.0
+      },
+      "Brute Force": {
+        "precision": 0.9823529411764705,
+        "recall": 0.9940476190476191,
+        "f1-score": 0.9881656804733728,
+        "support": 168.0
+      },
+      "DDoS": {
+        "precision": 1.0,
+        "recall": 0.9926739926739927,
+        "f1-score": 0.9963235294117647,
+        "support": 273.0
+      },
+      "DoS": {
+        "precision": 0.9932432432432432,
+        "recall": 1.0,
+        "f1-score": 0.9966101694915255,
+        "support": 294.0
+      },
+      "PortScan": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 231.0
+      },
+      "Web Attack": {
+        "precision": 1.0,
+        "recall": 0.9444444444444444,
+        "f1-score": 0.9714285714285714,
+        "support": 126.0
+      },
+      "accuracy": 0.9890476190476191,
+      "macro avg": {
+        "precision": 0.9887510714900747,
+        "recall": 0.9832018888141337,
+        "f1-score": 0.9858534710713113,
+        "support": 2100.0
+      },
+      "weighted avg": {
+        "precision": 0.9891057563584257,
+        "recall": 0.9890476190476191,
+        "f1-score": 0.9890196311730978,
+        "support": 2100.0
+      }
+    },
+    "shap_importance": [
+      {
+        "feature": "Total Fwd Packets",
+        "importance": 0.043617,
+        "normalized_pct": 13.22
+      },
+      {
+        "feature": "SYN Flag Count",
+        "importance": 0.038045,
+        "normalized_pct": 11.53
+      },
+      {
+        "feature": "Fwd Packet Length Mean",
+        "importance": 0.036182,
+        "normalized_pct": 10.97
+      },
+      {
+        "feature": "PSH Flag Count",
+        "importance": 0.030368,
+        "normalized_pct": 9.21
+      },
+      {
+        "feature": "Total Length of Fwd Packets",
+        "importance": 0.027039,
+        "normalized_pct": 8.2
+      },
+      {
+        "feature": "Average Packet Size",
+        "importance": 0.026271,
+        "normalized_pct": 7.96
+      },
+      {
+        "feature": "Bwd Packet Length Mean",
+        "importance": 0.023116,
+        "normalized_pct": 7.01
+      },
+      {
+        "feature": "Init_Win_bytes_forward",
+        "importance": 0.016789,
+        "normalized_pct": 5.09
+      },
+      {
+        "feature": "Total Length of Bwd Packets",
+        "importance": 0.015,
+        "normalized_pct": 4.55
+      },
+      {
+        "feature": "ACK Flag Count",
+        "importance": 0.013262,
+        "normalized_pct": 4.02
+      },
+      {
+        "feature": "Total Backward Packets",
+        "importance": 0.012709,
+        "normalized_pct": 3.85
+      },
+      {
+        "feature": "Destination Port",
+        "importance": 0.01032,
+        "normalized_pct": 3.13
+      },
+      {
+        "feature": "Flow Duration",
+        "importance": 0.008433,
+        "normalized_pct": 2.56
+      },
+      {
+        "feature": "Active Mean",
+        "importance": 0.006285,
+        "normalized_pct": 1.91
+      },
+      {
+        "feature": "Flow IAT Mean",
+        "importance": 0.006062,
+        "normalized_pct": 1.84
+      }
+    ],
+    "trained_at": "2026-12-01T06:03:59.132458+00:00"
+  },
+  {
+    "model_key": "nid_cicids_xgb",
+    "model_name": "XGBoost (CICIDS2017)",
+    "task_type": "network_intrusion",
+    "dataset_name": "CICIDS2017",
+    "dataset_rows": 10500,
+    "accuracy": 0.9919,
+    "precision_score": 0.9919,
+    "recall_score": 0.9919,
+    "f1_score": 0.9918,
+    "roc_auc": 0.9999,
+    "false_positive_rate": 0.0018,
+    "training_time_sec": 3.222,
+    "confusion_matrix": {
+      "labels": [
+        "Benign",
+        "Botnet",
+        "Brute Force",
+        "DDoS",
+        "DoS",
+        "PortScan",
+        "Web Attack"
+      ],
+      "matrix": [
+        [
+          879,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          8,
+          117,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          166,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          273,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          294,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          231,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          123
+        ]
+      ]
+    },
+    "class_report": {
+      "Benign": {
+        "precision": 0.9854260089686099,
+        "recall": 0.9965986394557823,
+        "f1-score": 0.9909808342728298,
+        "support": 882.0
+      },
+      "Botnet": {
+        "precision": 0.9915254237288136,
+        "recall": 0.9285714285714286,
+        "f1-score": 0.9590163934426229,
+        "support": 126.0
+      },
+      "Brute Force": {
+        "precision": 0.9880952380952381,
+        "recall": 0.9880952380952381,
+        "f1-score": 0.9880952380952381,
+        "support": 168.0
+      },
+      "DDoS": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 273.0
+      },
+      "DoS": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 294.0
+      },
+      "PortScan": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 231.0
+      },
+      "Web Attack": {
+        "precision": 0.9919354838709677,
+        "recall": 0.9761904761904762,
+        "f1-score": 0.984,
+        "support": 126.0
+      },
+      "accuracy": 0.991904761904762,
+      "macro avg": {
+        "precision": 0.9938545935233757,
+        "recall": 0.9842079689018465,
+        "f1-score": 0.98887035225867,
+        "support": 2100.0
+      },
+      "weighted avg": {
+        "precision": 0.9919341972704221,
+        "recall": 0.991904761904762,
+        "f1-score": 0.9918405530487651,
+        "support": 2100.0
+      }
+    },
+    "shap_importance": [
+      {
+        "feature": "SYN Flag Count",
+        "importance": 0.78416,
+        "normalized_pct": 14.23
+      },
+      {
+        "feature": "Fwd Packet Length Mean",
+        "importance": 0.585263,
+        "normalized_pct": 10.62
+      },
+      {
+        "feature": "Total Length of Fwd Packets",
+        "importance": 0.567695,
+        "normalized_pct": 10.3
+      },
+      {
+        "feature": "Total Fwd Packets",
+        "importance": 0.522298,
+        "normalized_pct": 9.48
+      },
+      {
+        "feature": "Average Packet Size",
+        "importance": 0.516862,
+        "normalized_pct": 9.38
+      },
+      {
+        "feature": "Bwd Packet Length Mean",
+        "importance": 0.401722,
+        "normalized_pct": 7.29
+      },
+      {
+        "feature": "PSH Flag Count",
+        "importance": 0.400581,
+        "normalized_pct": 7.27
+      },
+      {
+        "feature": "Init_Win_bytes_forward",
+        "importance": 0.362116,
+        "normalized_pct": 6.57
+      },
+      {
+        "feature": "ACK Flag Count",
+        "importance": 0.249406,
+        "normalized_pct": 4.53
+      },
+      {
+        "feature": "Destination Port",
+        "importance": 0.233624,
+        "normalized_pct": 4.24
+      },
+      {
+        "feature": "Total Backward Packets",
+        "importance": 0.224067,
+        "normalized_pct": 4.07
+      },
+      {
+        "feature": "Flow Duration",
+        "importance": 0.151099,
+        "normalized_pct": 2.74
+      },
+      {
+        "feature": "RST Flag Count",
+        "importance": 0.12299,
+        "normalized_pct": 2.23
+      },
+      {
+        "feature": "Flow Bytes/s",
+        "importance": 0.119307,
+        "normalized_pct": 2.17
+      },
+      {
+        "feature": "Active Mean",
+        "importance": 0.087997,
+        "normalized_pct": 1.6
+      }
+    ],
+    "trained_at": "2026-12-01T06:04:03.013143+00:00"
+  },
+  {
+    "model_key": "nid_unsw_rf",
+    "model_name": "Random Forest (UNSW-NB15)",
+    "task_type": "network_intrusion",
+    "dataset_name": "UNSW-NB15",
+    "dataset_rows": 9000,
+    "accuracy": 0.9844,
+    "precision_score": 0.9848,
+    "recall_score": 0.9844,
+    "f1_score": 0.9845,
+    "roc_auc": 0.9997,
+    "false_positive_rate": 0.0025,
+    "training_time_sec": 0.931,
+    "confusion_matrix": {
+      "labels": [
+        "Backdoor",
+        "DoS",
+        "Exploits",
+        "Fuzzers",
+        "Generic",
+        "Normal",
+        "Reconnaissance"
+      ],
+      "matrix": [
+        [
+          90,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          162,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          245,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          2,
+          175,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          283,
+          0,
+          5
+        ],
+        [
+          1,
+          0,
+          5,
+          1,
+          0,
+          713,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          104
+        ]
+      ]
+    },
+    "class_report": {
+      "Backdoor": {
+        "precision": 0.9183673469387755,
+        "recall": 1.0,
+        "f1-score": 0.9574468085106383,
+        "support": 90.0
+      },
+      "DoS": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 162.0
+      },
+      "Exploits": {
+        "precision": 0.9722222222222222,
+        "recall": 0.9722222222222222,
+        "f1-score": 0.9722222222222222,
+        "support": 252.0
+      },
+      "Fuzzers": {
+        "precision": 0.9776536312849162,
+        "recall": 0.9722222222222222,
+        "f1-score": 0.9749303621169917,
+        "support": 180.0
+      },
+      "Generic": {
+        "precision": 0.9860627177700348,
+        "recall": 0.9826388888888888,
+        "f1-score": 0.9843478260869565,
+        "support": 288.0
+      },
+      "Normal": {
+        "precision": 1.0,
+        "recall": 0.9902777777777778,
+        "f1-score": 0.9951151430565248,
+        "support": 720.0
+      },
+      "Reconnaissance": {
+        "precision": 0.9541284403669725,
+        "recall": 0.9629629629629629,
+        "f1-score": 0.9585253456221198,
+        "support": 108.0
+      },
+      "accuracy": 0.9844444444444445,
+      "macro avg": {
+        "precision": 0.9726334797975602,
+        "recall": 0.9829034391534393,
+        "f1-score": 0.9775125296593506,
+        "support": 1800.0
+      },
+      "weighted avg": {
+        "precision": 0.9848125828517654,
+        "recall": 0.9844444444444445,
+        "f1-score": 0.9845297178821923,
+        "support": 1800.0
+      }
+    },
+    "shap_importance": [
+      {
+        "feature": "num__spkts",
+        "importance": 0.045088,
+        "normalized_pct": 12.58
+      },
+      {
+        "feature": "num__ct_state_ttl",
+        "importance": 0.042093,
+        "normalized_pct": 11.74
+      },
+      {
+        "feature": "num__dpkts",
+        "importance": 0.041205,
+        "normalized_pct": 11.5
+      },
+      {
+        "feature": "num__ct_srv_src",
+        "importance": 0.039736,
+        "normalized_pct": 11.09
+      },
+      {
+        "feature": "num__sbytes",
+        "importance": 0.019101,
+        "normalized_pct": 5.33
+      },
+      {
+        "feature": "num__dttl",
+        "importance": 0.018776,
+        "normalized_pct": 5.24
+      },
+      {
+        "feature": "num__dbytes",
+        "importance": 0.015678,
+        "normalized_pct": 4.37
+      },
+      {
+        "feature": "cat__service_dns",
+        "importance": 0.014894,
+        "normalized_pct": 4.16
+      },
+      {
+        "feature": "num__dur",
+        "importance": 0.014773,
+        "normalized_pct": 4.12
+      },
+      {
+        "feature": "num__sttl",
+        "importance": 0.013096,
+        "normalized_pct": 3.65
+      },
+      {
+        "feature": "cat__state_int",
+        "importance": 0.00895,
+        "normalized_pct": 2.5
+      },
+      {
+        "feature": "cat__state_rst",
+        "importance": 0.008544,
+        "normalized_pct": 2.38
+      },
+      {
+        "feature": "num__sinpkt",
+        "importance": 0.008072,
+        "normalized_pct": 2.25
+      },
+      {
+        "feature": "num__rate",
+        "importance": 0.007138,
+        "normalized_pct": 1.99
+      },
+      {
+        "feature": "cat__state_con",
+        "importance": 0.006909,
+        "normalized_pct": 1.93
+      }
+    ],
+    "trained_at": "2026-12-01T06:04:31.860910+00:00"
+  },
+  {
+    "model_key": "nid_unsw_xgb",
+    "model_name": "XGBoost (UNSW-NB15)",
+    "task_type": "network_intrusion",
+    "dataset_name": "UNSW-NB15",
+    "dataset_rows": 9000,
+    "accuracy": 0.9894,
+    "precision_score": 0.9895,
+    "recall_score": 0.9894,
+    "f1_score": 0.9895,
+    "roc_auc": 0.9999,
+    "false_positive_rate": 0.0017,
+    "training_time_sec": 3.22,
+    "confusion_matrix": {
+      "labels": [
+        "Backdoor",
+        "DoS",
+        "Exploits",
+        "Fuzzers",
+        "Generic",
+        "Normal",
+        "Reconnaissance"
+      ],
+      "matrix": [
+        [
+          88,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          162,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          247,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          176,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          283,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          720,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          105
+        ]
+      ]
+    },
+    "class_report": {
+      "Backdoor": {
+        "precision": 0.9565217391304348,
+        "recall": 0.9777777777777777,
+        "f1-score": 0.967032967032967,
+        "support": 90.0
+      },
+      "DoS": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 162.0
+      },
+      "Exploits": {
+        "precision": 0.988,
+        "recall": 0.9801587301587301,
+        "f1-score": 0.9840637450199203,
+        "support": 252.0
+      },
+      "Fuzzers": {
+        "precision": 0.9777777777777777,
+        "recall": 0.9777777777777777,
+        "f1-score": 0.9777777777777777,
+        "support": 180.0
+      },
+      "Generic": {
+        "precision": 0.9895104895104895,
+        "recall": 0.9826388888888888,
+        "f1-score": 0.9860627177700348,
+        "support": 288.0
+      },
+      "Normal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 720.0
+      },
+      "Reconnaissance": {
+        "precision": 0.9545454545454546,
+        "recall": 0.9722222222222222,
+        "f1-score": 0.963302752293578,
+        "support": 108.0
+      },
+      "accuracy": 0.9894444444444445,
+      "macro avg": {
+        "precision": 0.9809079229948795,
+        "recall": 0.9843679138321996,
+        "f1-score": 0.9826057085563255,
+        "support": 1800.0
+      },
+      "weighted avg": {
+        "precision": 0.9895182703287051,
+        "recall": 0.9894444444444445,
+        "f1-score": 0.9894665504130352,
+        "support": 1800.0
+      }
+    },
+    "shap_importance": [
+      {
+        "feature": "num__spkts",
+        "importance": 1.36745,
+        "normalized_pct": 24.83
+      },
+      {
+        "feature": "num__ct_srv_src",
+        "importance": 0.714404,
+        "normalized_pct": 12.97
+      },
+      {
+        "feature": "num__ct_state_ttl",
+        "importance": 0.679614,
+        "normalized_pct": 12.34
+      },
+      {
+        "feature": "num__dpkts",
+        "importance": 0.409091,
+        "normalized_pct": 7.43
+      },
+      {
+        "feature": "num__dttl",
+        "importance": 0.369342,
+        "normalized_pct": 6.71
+      },
+      {
+        "feature": "num__sttl",
+        "importance": 0.363245,
+        "normalized_pct": 6.59
+      },
+      {
+        "feature": "num__dur",
+        "importance": 0.149313,
+        "normalized_pct": 2.71
+      },
+      {
+        "feature": "cat__state_int",
+        "importance": 0.12884,
+        "normalized_pct": 2.34
+      },
+      {
+        "feature": "cat__service_dns",
+        "importance": 0.119509,
+        "normalized_pct": 2.17
+      },
+      {
+        "feature": "num__sbytes",
+        "importance": 0.115732,
+        "normalized_pct": 2.1
+      },
+      {
+        "feature": "num__dbytes",
+        "importance": 0.113681,
+        "normalized_pct": 2.06
+      },
+      {
+        "feature": "cat__state_rst",
+        "importance": 0.088436,
+        "normalized_pct": 1.61
+      },
+      {
+        "feature": "num__djit",
+        "importance": 0.0771,
+        "normalized_pct": 1.4
+      },
+      {
+        "feature": "cat__service_ssh",
+        "importance": 0.07399,
+        "normalized_pct": 1.34
+      },
+      {
+        "feature": "cat__state_con",
+        "importance": 0.070139,
+        "normalized_pct": 1.27
+      }
+    ],
+    "trained_at": "2026-12-01T06:04:35.700578+00:00"
+  },
+  {
+    "model_key": "phishing_lr",
+    "model_name": "Logistic Regression (Phishing URL)",
+    "task_type": "phishing_url",
+    "dataset_name": "Phishing URL Corpus",
+    "dataset_rows": 4359,
+    "accuracy": 0.9966,
+    "precision_score": 0.9966,
+    "recall_score": 0.9966,
+    "f1_score": 0.9966,
+    "roc_auc": 1.0,
+    "false_positive_rate": 0.0055,
+    "training_time_sec": 0.042,
+    "confusion_matrix": {
+      "labels": [
+        "Legitimate",
+        "Suspicious"
+      ],
+      "matrix": [
+        [
+          272,
+          3
+        ],
+        [
+          0,
+          597
+        ]
+      ]
+    },
+    "class_report": {
+      "Legitimate": {
+        "precision": 1.0,
+        "recall": 0.9890909090909091,
+        "f1-score": 0.9945155393053017,
+        "support": 275.0
+      },
+      "Suspicious": {
+        "precision": 0.995,
+        "recall": 1.0,
+        "f1-score": 0.9974937343358395,
+        "support": 597.0
+      },
+      "accuracy": 0.9965596330275229,
+      "macro avg": {
+        "precision": 0.9975,
+        "recall": 0.9945454545454546,
+        "f1-score": 0.9960046368205706,
+        "support": 872.0
+      },
+      "weighted avg": {
+        "precision": 0.9965768348623854,
+        "recall": 0.9965596330275229,
+        "f1-score": 0.9965545099856127,
+        "support": 872.0
+      }
+    },
+    "shap_importance": [
+      {
+        "feature": "num_subdomains",
+        "importance": 3.552573,
+        "normalized_pct": 11.42
+      },
+      {
+        "feature": "query_length",
+        "importance": 3.286397,
+        "normalized_pct": 10.56
+      },
+      {
+        "feature": "num_question_marks",
+        "importance": 2.885993,
+        "normalized_pct": 9.28
+      },
+      {
+        "feature": "hostname_length",
+        "importance": 2.844325,
+        "normalized_pct": 9.14
+      },
+      {
+        "feature": "num_hyphens",
+        "importance": 2.346144,
+        "normalized_pct": 7.54
+      },
+      {
+        "feature": "has_double_slash_redirect",
+        "importance": 2.04203,
+        "normalized_pct": 6.56
+      },
+      {
+        "feature": "num_slashes",
+        "importance": 1.965968,
+        "normalized_pct": 6.32
+      },
+      {
+        "feature": "special_char_count",
+        "importance": 1.899414,
+        "normalized_pct": 6.1
+      },
+      {
+        "feature": "num_dots",
+        "importance": 1.894921,
+        "normalized_pct": 6.09
+      },
+      {
+        "feature": "num_ampersands",
+        "importance": 1.768878,
+        "normalized_pct": 5.68
+      },
+      {
+        "feature": "is_shortener",
+        "importance": 0.870603,
+        "normalized_pct": 2.8
+      },
+      {
+        "feature": "has_port",
+        "importance": 0.779382,
+        "normalized_pct": 2.5
+      },
+      {
+        "feature": "path_entropy",
+        "importance": 0.765732,
+        "normalized_pct": 2.46
+      },
+      {
+        "feature": "tld_risk_flag",
+        "importance": 0.673212,
+        "normalized_pct": 2.16
+      },
+      {
+        "feature": "suspicious_keyword_count",
+        "importance": 0.67127,
+        "normalized_pct": 2.16
+      }
+    ],
+    "trained_at": "2026-12-01T06:04:36.801675+00:00"
+  },
+  {
+    "model_key": "phishing_rf",
+    "model_name": "Random Forest (Phishing URL)",
+    "task_type": "phishing_url",
+    "dataset_name": "Phishing URL Corpus",
+    "dataset_rows": 4359,
+    "accuracy": 1.0,
+    "precision_score": 1.0,
+    "recall_score": 1.0,
+    "f1_score": 1.0,
+    "roc_auc": 1.0,
+    "false_positive_rate": 0.0,
+    "training_time_sec": 1.061,
+    "confusion_matrix": {
+      "labels": [
+        "Legitimate",
+        "Suspicious"
+      ],
+      "matrix": [
+        [
+          275,
+          0
+        ],
+        [
+          0,
+          597
+        ]
+      ]
+    },
+    "class_report": {
+      "Legitimate": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 275.0
+      },
+      "Suspicious": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 597.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 872.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 872.0
+      }
+    },
+    "shap_importance": [
+      {
+        "feature": "query_length",
+        "importance": 0.070642,
+        "normalized_pct": 12.72
+      },
+      {
+        "feature": "num_hyphens",
+        "importance": 0.064511,
+        "normalized_pct": 11.61
+      },
+      {
+        "feature": "num_equals",
+        "importance": 0.0469,
+        "normalized_pct": 8.44
+      },
+      {
+        "feature": "num_question_marks",
+        "importance": 0.046599,
+        "normalized_pct": 8.39
+      },
+      {
+        "feature": "suspicious_keyword_count",
+        "importance": 0.045743,
+        "normalized_pct": 8.23
+      },
+      {
+        "feature": "num_ampersands",
+        "importance": 0.044459,
+        "normalized_pct": 8.0
+      },
+      {
+        "feature": "hostname_length",
+        "importance": 0.036186,
+        "normalized_pct": 6.51
+      },
+      {
+        "feature": "hostname_entropy",
+        "importance": 0.023885,
+        "normalized_pct": 4.3
+      },
+      {
+        "feature": "num_subdomains",
+        "importance": 0.023738,
+        "normalized_pct": 4.27
+      },
+      {
+        "feature": "url_length",
+        "importance": 0.022229,
+        "normalized_pct": 4.0
+      },
+      {
+        "feature": "path_entropy",
+        "importance": 0.020369,
+        "normalized_pct": 3.67
+      },
+      {
+        "feature": "special_char_count",
+        "importance": 0.018469,
+        "normalized_pct": 3.32
+      },
+      {
+        "feature": "path_length",
+        "importance": 0.017299,
+        "normalized_pct": 3.11
+      },
+      {
+        "feature": "num_slashes",
+        "importance": 0.013955,
+        "normalized_pct": 2.51
+      },
+      {
+        "feature": "num_dots",
+        "importance": 0.013181,
+        "normalized_pct": 2.37
+      }
+    ],
+    "trained_at": "2026-12-01T06:04:38.729224+00:00"
+  },
+  {
+    "model_key": "phishing_xgb",
+    "model_name": "XGBoost (Phishing URL)",
+    "task_type": "phishing_url",
+    "dataset_name": "Phishing URL Corpus",
+    "dataset_rows": 4359,
+    "accuracy": 1.0,
+    "precision_score": 1.0,
+    "recall_score": 1.0,
+    "f1_score": 1.0,
+    "roc_auc": 1.0,
+    "false_positive_rate": 0.0,
+    "training_time_sec": 1.109,
+    "confusion_matrix": {
+      "labels": [
+        "Legitimate",
+        "Suspicious"
+      ],
+      "matrix": [
+        [
+          275,
+          0
+        ],
+        [
+          0,
+          597
+        ]
+      ]
+    },
+    "class_report": {
+      "Legitimate": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 275.0
+      },
+      "Suspicious": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 597.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 872.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 872.0
+      }
+    },
+    "shap_importance": [
+      {
+        "feature": "suspicious_keyword_count",
+        "importance": 2.012649,
+        "normalized_pct": 20.77
+      },
+      {
+        "feature": "query_length",
+        "importance": 1.809638,
+        "normalized_pct": 18.68
+      },
+      {
+        "feature": "path_entropy",
+        "importance": 1.056298,
+        "normalized_pct": 10.9
+      },
+      {
+        "feature": "hostname_entropy",
+        "importance": 0.871226,
+        "normalized_pct": 8.99
+      },
+      {
+        "feature": "num_hyphens",
+        "importance": 0.836479,
+        "normalized_pct": 8.63
+      },
+      {
+        "feature": "hostname_length",
+        "importance": 0.735316,
+        "normalized_pct": 7.59
+      },
+      {
+        "feature": "path_length",
+        "importance": 0.526224,
+        "normalized_pct": 5.43
+      },
+      {
+        "feature": "num_dots",
+        "importance": 0.385658,
+        "normalized_pct": 3.98
+      },
+      {
+        "feature": "num_subdomains",
+        "importance": 0.32944,
+        "normalized_pct": 3.4
+      },
+      {
+        "feature": "special_char_count",
+        "importance": 0.238811,
+        "normalized_pct": 2.46
+      },
+      {
+        "feature": "num_equals",
+        "importance": 0.206949,
+        "normalized_pct": 2.14
+      },
+      {
+        "feature": "num_question_marks",
+        "importance": 0.177134,
+        "normalized_pct": 1.83
+      },
+      {
+        "feature": "url_length",
+        "importance": 0.147569,
+        "normalized_pct": 1.52
+      },
+      {
+        "feature": "is_https",
+        "importance": 0.12295,
+        "normalized_pct": 1.27
+      },
+      {
+        "feature": "num_underscores",
+        "importance": 0.1003,
+        "normalized_pct": 1.04
+      }
+    ],
+    "trained_at": "2026-12-01T06:04:39.948922+00:00"
+  },
+  {
+    "model_key": "anomaly_isoforest",
+    "model_name": "Isolation Forest (Behavioral Anomaly)",
+    "task_type": "anomaly_detection",
+    "dataset_name": "Network Telemetry Baseline",
+    "dataset_rows": 5000,
+    "accuracy": 0.9048,
+    "precision_score": 0.5123,
+    "recall_score": 1.0,
+    "f1_score": 0.6775,
+    "roc_auc": 1.0,
+    "false_positive_rate": 0.1058,
+    "training_time_sec": 1.15,
+    "confusion_matrix": {
+      "labels": [
+        "Normal",
+        "Anomalous"
+      ],
+      "matrix": [
+        [
+          1006,
+          119
+        ],
+        [
+          0,
+          125
+        ]
+      ]
+    },
+    "class_report": {
+      "Normal": {
+        "precision": 1.0,
+        "recall": 0.8942222222222223,
+        "f1-score": 0.9441576724542469,
+        "support": 1125.0
+      },
+      "Anomalous": {
+        "precision": 0.5122950819672131,
+        "recall": 1.0,
+        "f1-score": 0.6775067750677507,
+        "support": 125.0
+      },
+      "accuracy": 0.9048,
+      "macro avg": {
+        "precision": 0.7561475409836065,
+        "recall": 0.9471111111111111,
+        "f1-score": 0.8108322237609988,
+        "support": 1250.0
+      },
+      "weighted avg": {
+        "precision": 0.9512295081967214,
+        "recall": 0.9048,
+        "f1-score": 0.9174925827155972,
+        "support": 1250.0
+      }
+    },
+    "shap_importance": [
+      {
+        "feature": "duration",
+        "importance": 277.5799,
+        "normalized_pct": 46.42
+      },
+      {
+        "feature": "connection_frequency",
+        "importance": 139.425,
+        "normalized_pct": 23.31
+      },
+      {
+        "feature": "byte_volume",
+        "importance": 63.2218,
+        "normalized_pct": 10.57
+      },
+      {
+        "feature": "syn_ack_ratio",
+        "importance": 60.9492,
+        "normalized_pct": 10.19
+      },
+      {
+        "feature": "packet_rate",
+        "importance": 32.6856,
+        "normalized_pct": 5.47
+      },
+      {
+        "feature": "failed_conn_ratio",
+        "importance": 15.087,
+        "normalized_pct": 2.52
+      },
+      {
+        "feature": "dst_port",
+        "importance": 5.1875,
+        "normalized_pct": 0.87
+      },
+      {
+        "feature": "avg_packet_size",
+        "importance": 3.8785,
+        "normalized_pct": 0.65
+      }
+    ],
+    "trained_at": "2026-12-01T06:04:41.763409+00:00"
+  }
+]
