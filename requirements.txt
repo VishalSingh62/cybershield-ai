@@ -3,8 +3,10 @@ plotly>=5.24.0
 pandas>=2.2.2,<3.0.0
 numpy>=2.0.0
 scipy>=1.14.0
-scikit-learn==1.6.1
-xgboost>=2.1.1
+scikit-learn==1.6.1; python_version < "3.14"
+scikit-learn>=1.8.0; python_version >= "3.14"
+xgboost-cpu>=2.1.1; platform_system == "Linux"
+xgboost>=2.1.1; platform_system != "Linux"
 shap>=0.48.0
 joblib>=1.4.2
 httpx>=0.27.2,<1.0.0

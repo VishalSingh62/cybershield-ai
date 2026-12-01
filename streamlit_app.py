@@ -106,7 +106,15 @@ st.markdown(
 
 @st.cache_resource(show_spinner="Loading CyberShield AI ML models...")
 def get_engine() -> CyberShieldInferenceEngine:
-    return CyberShieldInferenceEngine()
+    engine = CyberShieldInferenceEngine()
+    try:
+        engine.predict_phishing_url("https://docs.python.org/3/", "xgboost")
+    except Exception:
+        from ml.training.train_all import run_full_training
+
+        run_full_training()
+        engine = CyberShieldInferenceEngine()
+    return engine
 
 
 def _get_secret(key: str, default: str = "") -> str:
